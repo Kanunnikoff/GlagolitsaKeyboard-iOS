@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Перечисляет страницы, доступные в боковой панели.
 enum SidebarItem: Hashable {
 
     case main
@@ -15,6 +16,7 @@ enum SidebarItem: Hashable {
     case about
 }
 
+/// Отображает боковую панель навигации на iPad.
 struct Sidebar: View {
 
     @Binding var selection: SidebarItem?
@@ -42,8 +44,10 @@ struct Sidebar: View {
     }
 }
 
+/// Предоставляет предварительный просмотр боковой панели.
 struct Sidebar_Previews: PreviewProvider {
 
+    /// Хранит изменяемое состояние выбора для предварительного просмотра.
     struct Preview: View {
 
         @State private var selection: SidebarItem? = .main

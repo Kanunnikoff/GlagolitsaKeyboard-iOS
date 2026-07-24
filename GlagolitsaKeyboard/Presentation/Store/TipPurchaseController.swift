@@ -6,9 +6,11 @@
 import Foundation
 import SwiftUI
 
+/// Управляет покупкой чаевых и состоянием уведомлений о результате.
 @MainActor
 final class TipPurchaseController: ObservableObject {
 
+    /// Содержит временные параметры уведомления об успешной покупке.
     private enum Constants {
 
         static let indicatorDisplayNanoseconds: UInt64 = 8_000_000_000
@@ -20,6 +22,7 @@ final class TipPurchaseController: ObservableObject {
 
     private var indicatorTask: Task<Void, Never>?
 
+    /// Запускает покупку чаевых, если другая покупка ещё не выполняется.
     func purchase() {
         guard !isPurchasing else {
             return
@@ -52,6 +55,7 @@ final class TipPurchaseController: ObservableObject {
         }
     }
 
+    /// Показывает индикатор успешной покупки и скрывает его после задержки.
     private func showSuccessIndicator() {
         indicatorTask?.cancel()
 

@@ -5,8 +5,10 @@
 
 import SwiftUI
 
+/// Показывает анимированное уведомление об успешном завершении действия.
 struct DoneIndicatorView: View {
 
+    /// Содержит длительности этапов анимации уведомления.
     private enum Constants {
 
         static let initialPauseNanoseconds: UInt64 = 2_000_000_000
@@ -24,6 +26,12 @@ struct DoneIndicatorView: View {
 
     @ScaledMetric private var indicatorHeight = 80.0
 
+    /// Создаёт анимированное уведомление с сообщением и двумя состояниями значка.
+    ///
+    /// - Parameters:
+    ///   - message: Текст уведомления.
+    ///   - startImageName: Имя системного значка в начале анимации.
+    ///   - endImageName: Имя системного значка в конце анимации.
     init(
         message: LocalizedStringKey,
         startImageName: String = "arrow.down.circle",
@@ -78,6 +86,7 @@ struct DoneIndicatorView: View {
         }
     }
 
+    /// Последовательно показывает значок, сообщение и итоговое состояние.
     private func animateIndicator() async {
         withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
             isImageVisible = true
@@ -116,6 +125,7 @@ struct DoneIndicatorView: View {
     }
 }
 
+/// Предоставляет предварительный просмотр анимированного уведомления.
 struct DoneIndicatorView_Previews: PreviewProvider {
 
     static var previews: some View {

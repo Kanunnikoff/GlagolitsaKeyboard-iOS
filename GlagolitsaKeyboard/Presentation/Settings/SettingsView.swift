@@ -7,8 +7,10 @@
 
 import SwiftUI
 
+/// Отображает настройки раскладки, начертания букв и обратной связи клавиатуры.
 struct SettingsView: View {
 
+    /// Описывает доступные начертания глаголических букв.
     private enum LetterStyle: String, CaseIterable {
 
         case angular
@@ -38,6 +40,7 @@ struct SettingsView: View {
         }
     }
 
+    /// Содержит размеры элементов экрана настроек.
     private enum SettingsMetrics {
 
         static let letterStyleSpacing: CGFloat = 12
@@ -45,6 +48,7 @@ struct SettingsView: View {
         static let previewVerticalPadding: CGFloat = 6
     }
 
+    /// Содержит образцы текста экрана настроек.
     private enum SettingsText {
 
         static let letterStylePreview = "ⰀⰁⰂⰃⰄⰅ"
@@ -157,6 +161,7 @@ private extension SettingsView {
     }
 }
 
+/// Предоставляет предварительный просмотр экрана настроек.
 struct SettingsView_Previews: PreviewProvider {
 
     static var previews: some View {

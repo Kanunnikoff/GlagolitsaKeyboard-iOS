@@ -8,6 +8,7 @@
 import KeyboardKit
 import SwiftUI
 
+/// Передаёт службы и состояние KeyboardKit в пользовательскую клавиатуру.
 struct KeyboardView: View {
 
     let services: KeyboardServices

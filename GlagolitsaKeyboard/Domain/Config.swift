@@ -7,6 +7,7 @@
 
 import Foundation
 
+/// Содержит общие параметры приложения и адреса внешних ресурсов.
 struct Config {
 
 #if DEBUG
@@ -31,6 +32,7 @@ struct Config {
     static let APP_GROUP_NAME = "group.software.kanunnikoff.GlagolitsaKeyboard"
 }
 
+/// Содержит ключи общих настроек основного приложения и расширения клавиатуры.
 enum KeyboardSettingsKey {
 
     static let hasBeenUsed = "Keyboard.hasBeenUsed"
@@ -40,6 +42,7 @@ enum KeyboardSettingsKey {
     static let language = "SettingsView.Keyboard.language"
 }
 
+/// Язык современной раскладки, на основе которой строится глаголическая клавиатура.
 enum KeyboardLanguage: String, CaseIterable, Identifiable {
 
     case belarusian = "be"
@@ -85,6 +88,7 @@ enum KeyboardLanguage: String, CaseIterable, Identifiable {
     }
 }
 
+/// Содержит имена глаголических шрифтов, включённых в приложение.
 enum GlagoliticFont {
 
     static let roundedPostScriptName = "Shafarik-Regular"

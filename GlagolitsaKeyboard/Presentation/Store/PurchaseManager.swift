@@ -8,6 +8,7 @@ import Foundation
 import OSLog
 import StoreKit
 
+/// Описывает результат попытки купить расходуемый товар.
 enum ConsumablePurchaseResult: Equatable {
 
     case purchased
@@ -15,6 +16,7 @@ enum ConsumablePurchaseResult: Equatable {
     case cancelled
 }
 
+/// Описывает ошибки загрузки, покупки и проверки товара.
 enum PurchaseManagerError: LocalizedError {
 
     case productNotFound
@@ -35,6 +37,7 @@ enum PurchaseManagerError: LocalizedError {
     }
 }
 
+/// Последовательно обрабатывает покупки и обновления транзакций StoreKit.
 actor PurchaseManager {
 
     static let shared = PurchaseManager()
@@ -48,9 +51,11 @@ actor PurchaseManager {
     private var purchaseIntentsTask: Task<Void, Never>?
     private var loggedTransactionIdentifiers: Set<UInt64> = []
 
+    /// Создаёт единственный экземпляр обработчика покупок.
     private init() {
     }
 
+    /// Запускает наблюдение за обновлениями транзакций и намерениями покупки.
     func startObservingTransactions() {
         guard transactionUpdatesTask == nil else {
             return
@@ -79,12 +84,18 @@ actor PurchaseManager {
         }
     }
 
+    /// Проверяет и завершает транзакции, оставшиеся незавершёнными.
     func processUnfinishedTransactions() async {
         for await verificationResult in Transaction.unfinished {
             await process(verificationResult: verificationResult)
         }
     }
 
+    /// Покупает расходуемый товар с указанным обозначением.
+    ///
+    /// - Parameter productIdentifier: Обозначение товара в App Store Connect.
+    /// - Returns: Результат попытки покупки.
+    /// - Throws: Ошибку загрузки товара, проверки или обработки покупки.
     func purchaseConsumable(productIdentifier: String) async throws -> ConsumablePurchaseResult {
         guard let product = try await Product.products(for: [productIdentifier]).first else {
             throw PurchaseManagerError.productNotFound
@@ -93,6 +104,9 @@ actor PurchaseManager {
         return try await process(purchaseResult: product.purchase())
     }
 
+    /// Обрабатывает намерение покупки, созданное системой вне приложения.
+    ///
+    /// - Parameter purchaseIntent: Системное намерение покупки.
     @available(iOS 16.4, *)
     private func process(purchaseIntent: PurchaseIntent) async {
         do {
@@ -102,6 +116,11 @@ actor PurchaseManager {
         }
     }
 
+    /// Преобразует результат StoreKit в результат покупки расходуемого товара.
+    ///
+    /// - Parameter purchaseResult: Результат, полученный от StoreKit.
+    /// - Returns: Результат покупки в терминах приложения.
+    /// - Throws: Ошибку проверки транзакции или неизвестного результата.
     private func process(
         purchaseResult: Product.PurchaseResult
     ) async throws -> ConsumablePurchaseResult {
@@ -128,6 +147,9 @@ actor PurchaseManager {
         }
     }
 
+    /// Проверяет и завершает транзакцию из последовательности StoreKit.
+    ///
+    /// - Parameter verificationResult: Подписанный результат проверки транзакции.
     private func process(
         verificationResult: VerificationResult<Transaction>
     ) async {
@@ -144,6 +166,11 @@ actor PurchaseManager {
         }
     }
 
+    /// Извлекает транзакцию, прошедшую криптографическую проверку StoreKit.
+    ///
+    /// - Parameter verificationResult: Подписанный результат проверки транзакции.
+    /// - Returns: Проверенную транзакцию.
+    /// - Throws: `PurchaseManagerError.unverifiedTransaction`, если проверка не пройдена.
     private func verifiedTransaction(
         from verificationResult: VerificationResult<Transaction>
     ) throws -> Transaction {
@@ -156,6 +183,9 @@ actor PurchaseManager {
         }
     }
 
+    /// Один раз за запуск передаёт действующую транзакцию в аналитику.
+    ///
+    /// - Parameter transaction: Проверенная транзакция для регистрации.
     private func logTransactionIfNeeded(_ transaction: Transaction) {
         guard transaction.revocationDate == nil,
               transaction.revocationReason == nil,

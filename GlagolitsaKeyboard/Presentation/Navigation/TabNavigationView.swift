@@ -5,6 +5,7 @@
 
 import SwiftUI
 
+/// Перечисляет страницы нижней панели навигации.
 private enum TabSelection: Hashable {
 
     case main
@@ -13,6 +14,7 @@ private enum TabSelection: Hashable {
     case about
 }
 
+/// Отображает нижнюю панель навигации на iPhone.
 struct TabNavigationView: View {
 
     @State private var selectedTab: TabSelection = .main
@@ -54,6 +56,7 @@ struct TabNavigationView: View {
     }
 }
 
+/// Предоставляет предварительный просмотр нижней панели навигации.
 struct TabNavigationView_Previews: PreviewProvider {
 
     static var previews: some View {

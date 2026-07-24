@@ -8,6 +8,7 @@
 import KeyboardKit
 import SwiftUI
 
+/// Дополняет стандартную обработку клавиш настройками звука и регистра.
 final class MyKeyboardActionHandler: StandardKeyboardActionHandler {
 
     @AppStorage(
@@ -18,6 +19,12 @@ final class MyKeyboardActionHandler: StandardKeyboardActionHandler {
 
     var isAutocapitalizationEnabled = true
 
+    /// Определяет, следует ли воспроизводить обратную связь для действия клавиши.
+    ///
+    /// - Parameters:
+    ///   - gesture: Жест, выполненный на клавише.
+    ///   - action: Действие нажатой клавиши.
+    /// - Returns: `true`, если KeyboardKit должен воспроизвести обратную связь.
     override func shouldTriggerFeedback(
         for gesture: Keyboard.Gesture,
         on action: KeyboardAction
@@ -29,6 +36,12 @@ final class MyKeyboardActionHandler: StandardKeyboardActionHandler {
         return super.shouldTriggerFeedback(for: gesture, on: action)
     }
 
+    /// Выбирает регистр после обработки действия клавиши.
+    ///
+    /// - Parameters:
+    ///   - gesture: Обработанный жест.
+    ///   - action: Действие клавиши.
+    /// - Returns: Регистр для следующего состояния клавиатуры.
     override func preferredKeyboardCase(
         after gesture: Keyboard.Gesture,
         on action: KeyboardAction

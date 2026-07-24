@@ -14,6 +14,12 @@ struct GlagoliticInputSetProvider {
     let numericCurrency: String
     let symbolicCurrency: String
 
+    /// Создаёт наборы символов для выбранной современной раскладки.
+    ///
+    /// - Parameters:
+    ///   - language: Язык исходной современной раскладки.
+    ///   - numericCurrency: Обозначение валюты на цифровой раскладке.
+    ///   - symbolicCurrency: Обозначение валюты на символьной раскладке.
     init(
         language: KeyboardLanguage,
         numericCurrency: String? = nil,
@@ -73,6 +79,10 @@ struct GlagoliticInputSetProvider {
 
 extension KeyboardLanguage {
 
+    /// Преобразует современный текст в глаголицу с сохранением регистра.
+    ///
+    /// - Parameter modernText: Текст на современном алфавите.
+    /// - Returns: Текст, преобразованный по таблице выбранного языка.
     func glagoliticText(for modernText: String) -> String {
         modernText.map { character in
             let modernLetter = String(character)
@@ -151,6 +161,10 @@ private extension KeyboardLanguage {
         }
     }
 
+    /// Возвращает глаголическое соответствие современной буквы.
+    ///
+    /// - Parameter modernLetter: Современная буква в нижнем регистре.
+    /// - Returns: Глаголическую букву, последовательность букв или исходный знак.
     func glagoliticEquivalent(for modernLetter: String) -> String {
         if let languageSpecificEquivalent = languageSpecificEquivalents[modernLetter] {
             return languageSpecificEquivalent

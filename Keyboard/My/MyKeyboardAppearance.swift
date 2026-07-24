@@ -10,8 +10,15 @@ import KeyboardKit
 import SwiftUI
 import UIKit
 
+/// Формирует подписи и стили пользовательской клавиатуры.
 enum MyKeyboardAppearance {
 
+    /// Возвращает локализованную глаголическую подпись служебной клавиши.
+    ///
+    /// - Parameters:
+    ///   - action: Действие служебной клавиши.
+    ///   - language: Язык раскладки для локализации подписи.
+    /// - Returns: Глаголическую подпись или `nil` для стандартного содержимого.
     static func buttonTitle(
         for action: KeyboardAction,
         language: KeyboardLanguage
@@ -38,6 +45,12 @@ enum MyKeyboardAppearance {
         return language.glagoliticText(for: modernTitle)
     }
 
+    /// Загружает подпись клавиши из каталога локализации выбранного языка.
+    ///
+    /// - Parameters:
+    ///   - key: Ключ локализованной строки.
+    ///   - language: Язык требуемого каталога локализации.
+    /// - Returns: Локализованную строку или исходный ключ.
     private static func localizedButtonTitle(
         forKey key: String,
         language: KeyboardLanguage
@@ -58,6 +71,12 @@ enum MyKeyboardAppearance {
         )
     }
 
+    /// Формирует стиль клавиши с системным или глаголическим шрифтом.
+    ///
+    /// - Parameters:
+    ///   - parameters: Параметры стандартного стиля KeyboardKit.
+    ///   - usesSystemFont: Признак использования системного шрифта.
+    /// - Returns: Настроенный стиль клавиши.
     static func buttonStyle(
         for parameters: Keyboard.ButtonStyleBuilderParams,
         usesSystemFont: Bool
@@ -88,6 +107,10 @@ enum MyKeyboardAppearance {
         return style
     }
 
+    /// Формирует стиль всплывающих вариантов долгого нажатия.
+    ///
+    /// - Parameter usesSystemFont: Признак использования системного шрифта.
+    /// - Returns: Настроенный стиль всплывающей подсказки.
     static func calloutStyle(usesSystemFont: Bool) -> KeyboardCalloutStyle {
         var style = KeyboardCalloutStyle.standard
         guard !usesSystemFont else {
@@ -103,6 +126,10 @@ enum MyKeyboardAppearance {
         return style
     }
 
+    /// Заменяет семейство шрифта, сохраняя размер и насыщенность.
+    ///
+    /// - Parameter font: Исходный шрифт KeyboardKit.
+    /// - Returns: Глаголический шрифт с параметрами исходного шрифта.
     private static func roundedFont(basedOn font: KeyboardFont) -> KeyboardFont {
         KeyboardFont(
             .custom(
@@ -114,6 +141,7 @@ enum MyKeyboardAppearance {
     }
 }
 
+/// Содержит ключи локализованных подписей служебных клавиш.
 private enum KeyboardButtonLocalizationKey {
 
     static let enter = "Enter"

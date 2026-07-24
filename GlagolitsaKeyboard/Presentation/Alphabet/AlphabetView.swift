@@ -5,8 +5,10 @@
 
 import SwiftUI
 
+/// Отображает доступные на клавиатуре глаголические буквы.
 struct AlphabetView: View {
 
+    /// Содержит размеры и отступы сетки алфавита.
     fileprivate enum Layout {
 
         static let horizontalPadding: CGFloat = 16
@@ -62,6 +64,7 @@ struct AlphabetView: View {
     }
 }
 
+/// Отображает карточку одной глаголической буквы.
 private struct AlphabetLetterView: View {
 
     let letter: AlphabetLetter
@@ -87,6 +90,7 @@ private struct AlphabetLetterView: View {
     }
 }
 
+/// Хранит прописную и строчную формы глаголической буквы.
 private struct AlphabetLetter: Identifiable {
 
     let uppercase: String
@@ -95,6 +99,7 @@ private struct AlphabetLetter: Identifiable {
     var id: String { lowercase }
 }
 
+/// Предоставляет данные для экрана глаголического алфавита.
 private enum AlphabetData {
 
     static let sourceURL = URL(string: "https://www.unicode.org/charts/PDF/U2C00.pdf")!
@@ -114,6 +119,7 @@ private enum AlphabetData {
     }
 }
 
+/// Предоставляет предварительный просмотр экрана алфавита.
 struct AlphabetView_Previews: PreviewProvider {
 
     static var previews: some View {

@@ -8,6 +8,7 @@
 import SwiftUI
 import UIKit
 
+/// Отображает сведения о приложении, ссылки обратной связи и покупку чаевых.
 struct AboutView: View {
 
     @StateObject private var tipPurchaseController = TipPurchaseController()
@@ -99,6 +100,7 @@ struct AboutView: View {
     }
 }
 
+/// Предоставляет предварительный просмотр экрана сведений о приложении.
 struct AboutView_Previews: PreviewProvider {
 
     static var previews: some View {

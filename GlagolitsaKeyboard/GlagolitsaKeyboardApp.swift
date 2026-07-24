@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Описывает точку входа и корневую сцену основного приложения.
 @main
 struct GlagolitsaKeyboardApp: App {
 

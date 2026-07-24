@@ -8,6 +8,7 @@
 import KeyboardKit
 import SwiftUI
 
+/// Собирает глаголическую раскладку и пользовательскую клавиатуру эмодзи.
 struct MyKeyboard: View {
 
     @AppStorage(
@@ -26,6 +27,11 @@ struct MyKeyboard: View {
 
     @ObservedObject private var keyboardContext: KeyboardContext
 
+    /// Создаёт клавиатуру из служб и состояния KeyboardKit.
+    ///
+    /// - Parameters:
+    ///   - services: Службы обработки действий клавиатуры.
+    ///   - state: Наблюдаемое состояние KeyboardKit.
     init(
         services: KeyboardServices,
         state: KeyboardState
@@ -115,6 +121,10 @@ private extension MyKeyboard {
         )
     }
 
+    /// Выравнивает ширину буквенных клавиш телефонной раскладки.
+    ///
+    /// - Parameter layout: Исходная телефонная раскладка KeyboardKit.
+    /// - Returns: Раскладку с равномерной шириной видимых буквенных клавиш.
     func phoneLayout(from layout: KeyboardLayout) -> KeyboardLayout {
         var result = layout
 
@@ -148,6 +158,10 @@ private extension MyKeyboard {
         return result
     }
 
+    /// Выравнивает служебные и буквенные клавиши основной строки iPad.
+    ///
+    /// - Parameter layout: Исходная раскладка iPad.
+    /// - Returns: Раскладку с равномерной шириной элементов основной строки.
     func padLayout(from layout: KeyboardLayout) -> KeyboardLayout {
         var result = layout
 
@@ -175,6 +189,10 @@ private extension MyKeyboard {
         return result
     }
 
+    /// Возвращает пользовательские варианты долгого нажатия.
+    ///
+    /// - Parameter action: Действие удерживаемой клавиши.
+    /// - Returns: Дополнительные действия или `nil`, если они не предусмотрены.
     func customCalloutActions(for action: KeyboardAction) -> [KeyboardAction]? {
         GlagoliticCalloutActionProvider().calloutActions(for: action)
     }
@@ -184,6 +202,7 @@ private extension MyKeyboard {
     }
 }
 
+/// Содержит параметры телефонной буквенной раскладки.
 private enum PhoneAlphabeticLayoutMetrics {
 
     static let columnCount = 11
@@ -194,6 +213,7 @@ private enum PhoneAlphabeticLayoutMetrics {
     }
 }
 
+/// Содержит параметры основной строки раскладки iPad.
 private enum PadLayoutMetrics {
 
     static let primaryRowIndex = 1
@@ -219,6 +239,7 @@ private extension KeyboardAction {
     }
 }
 
+/// Отображает содержимое клавиши с пользовательской или стандартной подписью.
 private struct MyKeyboardButtonContent<StandardContent: View>: View {
 
     let action: KeyboardAction
@@ -245,8 +266,10 @@ private struct MyKeyboardButtonContent<StandardContent: View>: View {
     }
 }
 
+/// Отображает клавиатуру эмодзи с отдельной компоновкой для iPhone и iPad.
 private struct MyEmojiKeyboard: View {
 
+    /// Содержит размеры компактной клавиатуры эмодзи.
     private enum CompactMetrics {
 
         static let alphabeticButtonWidth: CGFloat = 52
@@ -260,6 +283,7 @@ private struct MyEmojiKeyboard: View {
         static let rowSpacing: CGFloat = 2
     }
 
+    /// Содержит размеры клавиатуры эмодзи для iPad.
     private enum PadMetrics {
 
         static let alphabeticButtonWidth: CGFloat = 52
@@ -287,6 +311,11 @@ private struct MyEmojiKeyboard: View {
 
     @State private var selectedCategory: EmojiCategory = .smileysAndPeople
 
+    /// Создаёт клавиатуру эмодзи для требуемого типа компоновки.
+    ///
+    /// - Parameters:
+    ///   - services: Службы обработки действий клавиатуры.
+    ///   - isPadKeyboard: Признак полноразмерной клавиатуры iPad.
     init(
         services: KeyboardServices,
         isPadKeyboard: Bool
@@ -412,6 +441,10 @@ private extension MyEmojiKeyboard {
         .padding(.horizontal, CompactMetrics.horizontalPadding)
     }
 
+    /// Вычисляет строки сетки эмодзи по доступной высоте iPad.
+    ///
+    /// - Parameter availableHeight: Высота области сетки.
+    /// - Returns: Набор строк, помещающийся в доступной области.
     func padEmojiRows(for availableHeight: CGFloat) -> [GridItem] {
         // Расширение получает разную высоту в книжной и альбомной ориентациях.
         // Число строк выводится из фактической высоты и ограничивается диапазоном,
@@ -477,6 +510,12 @@ private extension MyEmojiKeyboard {
         }
     }
 
+    /// Создаёт раздел категории в горизонтальной ленте эмодзи iPad.
+    ///
+    /// - Parameters:
+    ///   - category: Категория отображаемых эмодзи.
+    ///   - rows: Строки сетки, рассчитанные по доступной высоте.
+    /// - Returns: Раздел с заголовком и эмодзи категории.
     func padCategorySection(
         _ category: EmojiCategory,
         rows: [GridItem]
@@ -582,6 +621,14 @@ private extension MyEmojiKeyboard {
         }
     }
 
+    /// Создаёт кнопку для вставки указанного эмодзи.
+    ///
+    /// - Parameters:
+    ///   - emoji: Вставляемый эмодзи.
+    ///   - fontSize: Размер шрифта эмодзи.
+    ///   - itemWidth: Ширина кнопки.
+    ///   - itemHeight: Высота кнопки.
+    /// - Returns: Кнопку эмодзи заданного размера.
     func emojiButton(
         _ emoji: Emoji,
         fontSize: CGFloat,
@@ -602,6 +649,9 @@ private extension MyEmojiKeyboard {
         .accessibilityLabel(emoji.localizedName)
     }
 
+    /// Добавляет эмодзи в недавние и передаёт действие обработчику клавиатуры.
+    ///
+    /// - Parameter emoji: Эмодзи для вставки.
     func insert(_ emoji: Emoji) {
         EmojiCategory.Persisted.recent.addEmoji(emoji)
         services.actionHandler.handle(.emoji(emoji))

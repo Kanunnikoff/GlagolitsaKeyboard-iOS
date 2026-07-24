@@ -7,8 +7,10 @@
 
 import SwiftUI
 
+/// Отображает главную страницу с инструкцией по включению клавиатуры.
 struct MainView: View {
 
+    /// Содержит размеры и отступы главной страницы.
     private enum Metrics {
 
         static let cornerRadius: CGFloat = 15
@@ -74,8 +76,13 @@ struct MainView: View {
     }
 }
 
+/// Добавляет подзаголовок панели навигации на поддерживаемых версиях iOS.
 private struct TipNavigationSubtitleModifier: ViewModifier {
 
+    /// Добавляет подзаголовок к переданному представлению, если он доступен в системе.
+    ///
+    /// - Parameter content: Представление, к которому применяется модификатор.
+    /// - Returns: Представление с подзаголовком или исходное представление.
     @ViewBuilder
     func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
@@ -164,6 +171,7 @@ private extension MainView {
     }
 }
 
+/// Отображает один пронумерованный шаг включения клавиатуры.
 private struct ActivationStepView: View {
 
     let number: Int
@@ -184,6 +192,7 @@ private struct ActivationStepView: View {
     }
 }
 
+/// Предоставляет предварительный просмотр главной страницы.
 struct MainView_Previews: PreviewProvider {
 
     static var previews: some View {

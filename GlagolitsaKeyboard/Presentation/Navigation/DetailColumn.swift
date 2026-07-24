@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Отображает страницу, выбранную в боковой панели.
 struct DetailColumn: View {
 
     @Binding var selection: SidebarItem?
@@ -28,8 +29,10 @@ struct DetailColumn: View {
     }
 }
 
+/// Предоставляет предварительный просмотр столбца с выбранной страницей.
 struct DetailColumn_Previews: PreviewProvider {
 
+    /// Хранит изменяемое состояние выбора для предварительного просмотра.
     struct Preview: View {
 
         @State private var selection: SidebarItem? = .main

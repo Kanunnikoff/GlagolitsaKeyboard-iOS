@@ -11,6 +11,10 @@ import KeyboardKit
 /// Глаголические буквы и типографские знаки по долгому нажатию.
 struct GlagoliticCalloutActionProvider {
 
+    /// Возвращает варианты символа для меню долгого нажатия.
+    ///
+    /// - Parameter action: Действие клавиши, для которого запрашиваются варианты.
+    /// - Returns: Действия с доступными вариантами или `nil`, если их нет.
     func calloutActions(for action: KeyboardAction) -> [KeyboardAction]? {
         guard case .character(let character) = action else {
             return nil
@@ -30,6 +34,10 @@ struct GlagoliticCalloutActionProvider {
         return strings.map { .character($0) }
     }
 
+    /// Возвращает строковые варианты для указанного символа в нижнем регистре.
+    ///
+    /// - Parameter character: Исходный символ в нижнем регистре.
+    /// - Returns: Исходный и дополнительные варианты символа.
     private func calloutActionStrings(for character: String) -> [String] {
         switch character {
             case "0": return ["0", "°"]

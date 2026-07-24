@@ -8,6 +8,7 @@
 import SwiftUI
 import UIKit
 
+/// Выбирает подходящую навигацию для телефона или планшета.
 struct ContentView: View {
 
     @State private var selection: SidebarItem? = .main
@@ -40,6 +41,7 @@ struct ContentView: View {
     }
 }
 
+/// Предоставляет предварительный просмотр корневого представления.
 struct ContentView_Previews: PreviewProvider {
 
     static var previews: some View {

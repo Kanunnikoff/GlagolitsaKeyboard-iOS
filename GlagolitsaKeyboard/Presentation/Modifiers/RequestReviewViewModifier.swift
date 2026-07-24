@@ -6,14 +6,17 @@
 import StoreKit
 import SwiftUI
 
+/// Запрашивает оценку приложения после заданного числа запусков.
 struct RequestReviewViewModifier: ViewModifier {
 
+    /// Содержит ключи локального состояния запроса оценки.
     private enum StorageKey {
 
         static let launchesCount = "Util.launchesCount"
         static let lastVersionPromtedForReview = "Util.lastVersionPromtedForReview"
     }
 
+    /// Содержит временные параметры запроса оценки.
     private enum Metrics {
 
         static let requestDelaySeconds: TimeInterval = 1
@@ -30,6 +33,10 @@ struct RequestReviewViewModifier: ViewModifier {
     @Environment(\.requestReview)
     private var requestReview
 
+    /// Подключает проверку условий запроса оценки при появлении представления.
+    ///
+    /// - Parameter content: Представление, к которому применяется модификатор.
+    /// - Returns: Представление с обработчиком появления.
     func body(content: Content) -> some View {
         content
             .onAppear {
@@ -40,6 +47,7 @@ struct RequestReviewViewModifier: ViewModifier {
 
 private extension RequestReviewViewModifier {
 
+    /// Увеличивает счётчик запусков и при необходимости показывает системный запрос оценки.
     func requestReviewIfNeeded() {
         launchesCount += 1
 
@@ -60,6 +68,9 @@ private extension RequestReviewViewModifier {
 
 extension View {
 
+    /// Подключает автоматический запрос оценки приложения.
+    ///
+    /// - Returns: Представление с модификатором запроса оценки.
     func requestReview() -> some View {
         modifier(RequestReviewViewModifier())
     }

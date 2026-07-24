@@ -7,8 +7,12 @@
 
 import KeyboardKit
 
+/// Управляет жизненным циклом расширения и настройкой KeyboardKit.
 final class KeyboardViewController: KeyboardInputViewController {
 
+    /// Обновляет язык и правила регистра перед каждым появлением клавиатуры.
+    ///
+    /// - Parameter animated: Признак анимированного появления представления.
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
 
@@ -16,6 +20,9 @@ final class KeyboardViewController: KeyboardInputViewController {
         applyAutocapitalizationSetting()
     }
 
+    /// Отмечает успешное открытие расширения после появления клавиатуры.
+    ///
+    /// - Parameter animated: Признак анимированного появления представления.
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
 
@@ -28,6 +35,7 @@ final class KeyboardViewController: KeyboardInputViewController {
         )
     }
 
+    /// Настраивает KeyboardKit и устанавливает пользовательский обработчик действий.
     override func viewWillSetupKeyboardKit() {
         setupKeyboardKit(for: .glagolitic) { [weak self] result in
             guard let self else {
@@ -51,6 +59,7 @@ final class KeyboardViewController: KeyboardInputViewController {
         }
     }
 
+    /// Выбирает начальный регистр с учётом настройки автоматических заглавных букв.
     override func viewWillSetupInitialKeyboardCase() {
         guard isAutocapitalizationEnabled else {
             setKeyboardCase(.lowercased)
@@ -60,6 +69,7 @@ final class KeyboardViewController: KeyboardInputViewController {
         super.viewWillSetupInitialKeyboardCase()
     }
 
+    /// Создаёт корневое SwiftUI-представление клавиатуры.
     override func viewWillSetupKeyboardView() {
         setupKeyboardView { controller in
             KeyboardView(
@@ -95,6 +105,7 @@ private extension KeyboardViewController {
         ) as? Bool ?? true
     }
 
+    /// Применяет сохранённую настройку автоматических заглавных букв.
     func applyAutocapitalizationSetting() {
         let isEnabled = isAutocapitalizationEnabled
 
@@ -112,6 +123,7 @@ private extension KeyboardViewController {
         )
     }
 
+    /// Применяет сохранённый язык раскладки к состоянию KeyboardKit.
     func applyKeyboardLanguageSetting() {
         // Локаль нужна библиотеке для системных служебных клавиш, направления
         // ввода и правил регистра. Сами буквенные ряды строятся отдельно по той
