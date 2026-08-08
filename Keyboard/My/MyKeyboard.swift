@@ -25,6 +25,9 @@ struct MyKeyboard: View {
 
     private let services: KeyboardServices
 
+    private let calloutContext: KeyboardCalloutContext
+    private let standardCalloutDragIndexScaleFactor: Double
+
     @ObservedObject private var keyboardContext: KeyboardContext
 
     /// Создаёт клавиатуру из служб и состояния KeyboardKit.
@@ -37,6 +40,8 @@ struct MyKeyboard: View {
         state: KeyboardState
     ) {
         self.services = services
+        self.calloutContext = state.calloutContext
+        self.standardCalloutDragIndexScaleFactor = state.calloutContext.dragIndexScaleFactor
         _keyboardContext = ObservedObject(wrappedValue: state.keyboardContext)
     }
 
@@ -53,16 +58,19 @@ struct MyKeyboard: View {
                 )
             },
             buttonView: { parameters in
-                parameters.view
-                    // KeyboardView создаёт собственный стиль внутри построителя
-                    // каждой клавиши. Поэтому внешний модификатор перезаписывался,
-                    // а стиль нужно применять непосредственно к готовой клавише.
-                    .keyboardButtonStyle { styleParameters in
-                        MyKeyboardAppearance.buttonStyle(
-                            for: styleParameters,
-                            usesSystemFont: usesSystemFont
-                        )
-                    }
+                calloutButtonView(
+                    for: parameters.item.action,
+                    standardView: parameters.view
+                        // KeyboardView создаёт собственный стиль внутри построителя
+                        // каждой клавиши. Поэтому внешний модификатор перезаписывался,
+                        // а стиль нужно применять непосредственно к готовой клавише.
+                        .keyboardButtonStyle { styleParameters in
+                            MyKeyboardAppearance.buttonStyle(
+                                for: styleParameters,
+                                usesSystemFont: usesSystemFont
+                            )
+                        }
+                )
             },
             collapsedView: { parameters in
                 parameters.view
@@ -127,6 +135,30 @@ private extension MyKeyboard {
     /// - Returns: Раскладку с равномерной шириной видимых буквенных клавиш.
     func phoneLayout(from layout: KeyboardLayout) -> KeyboardLayout {
         var result = layout
+
+        if result.itemRows.indices.contains(PhoneAlphabeticLayoutMetrics.serviceRowIndex) {
+            let serviceRow = result.itemRows[PhoneAlphabeticLayoutMetrics.serviceRowIndex]
+            let webInputIndices = webInputItemIndices(in: serviceRow)
+
+            result.itemRows[PhoneAlphabeticLayoutMetrics.serviceRowIndex] =
+                serviceRow.enumerated().map { itemIndex, sourceItem in
+                    var item = sourceItem
+
+                    // В полях URL и веб-поиска KeyboardKit задаёт точке ширину `.input`.
+                    // После явного выравнивания глаголических букв точка растягивается,
+                    // а пробелу `.available` почти не остаётся места. Поэтому точке
+                    // задаётся доля одной буквенной клавиши, а пробел занимает остаток.
+                    if let webInputIndices {
+                        if itemIndex == webInputIndices.space {
+                            item.size.width = .available
+                        } else if itemIndex == webInputIndices.urlDomain {
+                            item.size.width = PhoneAlphabeticLayoutMetrics.itemWidth
+                        }
+                    }
+
+                    return item
+                }
+        }
 
         guard keyboardContext.keyboardType.isAlphabetic else {
             return result
@@ -197,9 +229,174 @@ private extension MyKeyboard {
         GlagoliticCalloutActionProvider().calloutActions(for: action)
     }
 
+    /// Сохраняет стандартный вид клавиши и ограничивает выбор крайними вариантами.
+    ///
+    /// - Parameters:
+    ///   - action: Действие клавиши, для которого проверяются варианты.
+    ///   - standardView: Представление клавиши, созданное KeyboardKit.
+    /// - Returns: Стандартная клавиша с дополнительным наблюдением за перетаскиванием.
+    @ViewBuilder
+    func calloutButtonView<Content: View>(
+        for action: KeyboardAction,
+        standardView: Content
+    ) -> some View {
+        if customCalloutActions(for: action) == nil {
+            standardView
+        } else {
+            standardView.simultaneousGesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { value in
+                        keepCalloutSelectionAtDraggedEdge(with: value)
+                    }
+                    .onEnded { _ in
+                        restoreStandardCalloutDragIndexScaleFactor()
+                    }
+            )
+        }
+    }
+
+    /// Не позволяет крайнему варианту сброситься к началу при уходе пальца за меню.
+    ///
+    /// KeyboardKit 10.7.3 при выходе вычисленного индекса за массив выбирает
+    /// начальный элемент. После достижения дальнего варианта постепенно увеличиваем
+    /// ширину его области до текущего положения пальца. Все промежуточные области
+    /// при этом сохраняют стандартные размеры и порядок выбора.
+    ///
+    /// - Parameter value: Текущее значение жеста над исходной клавишей.
+    func keepCalloutSelectionAtDraggedEdge(with value: DragGesture.Value) {
+        let actions = calloutContext.secondaryActions
+        guard actions.count > 1, calloutContext.buttonFrame != .zero else { return }
+
+        let isLeading = calloutContext.secondaryActionsAlignment == .leading
+        let translation = Double(value.translation.width)
+        let isMovingTowardOptions = isLeading ? translation >= 0 : translation <= 0
+        guard isMovingTowardOptions else {
+            restoreStandardCalloutDragIndexScaleFactor()
+            return
+        }
+
+        let maximumButtonWidth = Double(KeyboardCalloutStyle.standard.actionItemMaxSize.width)
+        let buttonWidth = min(Double(calloutContext.buttonFrame.width), maximumButtonWidth)
+        guard buttonWidth > CalloutSelectionMetrics.minimumButtonWidth else { return }
+
+        let standardIndexWidth = max(
+            CalloutSelectionMetrics.minimumIndexWidth,
+            standardCalloutDragIndexScaleFactor * buttonWidth
+        )
+        let locationX = Double(value.location.x)
+        let standardIndex = calloutSelectionIndex(
+            locationX: locationX,
+            indexWidth: standardIndexWidth,
+            actionCount: actions.count,
+            isLeading: isLeading
+        )
+        let lastIndex = actions.index(before: actions.endIndex)
+        let hasReachedDraggedEdge = isLeading
+            ? standardIndex >= lastIndex
+            : standardIndex <= actions.startIndex
+
+        guard hasReachedDraggedEdge else {
+            restoreStandardCalloutDragIndexScaleFactor()
+            calloutContext.updateSecondaryActionsSelection(with: value)
+            return
+        }
+
+        let targetIndexWidth = calloutEdgeIndexWidth(
+            locationX: locationX,
+            actionCount: actions.count,
+            isLeading: isLeading
+        )
+        let targetScaleFactor = targetIndexWidth / buttonWidth
+        calloutContext.dragIndexScaleFactor = max(
+            standardCalloutDragIndexScaleFactor,
+            targetScaleFactor
+        )
+
+        // Дополнительный пересчёт выполняется синхронно тем же методом библиотеки.
+        // Поэтому даже если её обработчик жеста сработал первым, наружу попадёт уже
+        // исправленное крайнее выделение без подмены действия при отпускании пальца.
+        calloutContext.updateSecondaryActionsSelection(with: value)
+    }
+
+    /// Возвращает индекс, который KeyboardKit вычислил бы со стандартным шагом.
+    ///
+    /// - Parameters:
+    ///   - locationX: Горизонтальная координата пальца внутри исходной клавиши.
+    ///   - indexWidth: Ширина одной области выбора.
+    ///   - actionCount: Количество вариантов.
+    ///   - isLeading: Признак раскрытия меню вправо.
+    /// - Returns: Индекс, который может находиться за допустимыми границами.
+    func calloutSelectionIndex(
+        locationX: Double,
+        indexWidth: Double,
+        actionCount: Int,
+        isLeading: Bool
+    ) -> Int {
+        let offset = isLeading
+            ? Int(locationX / indexWidth)
+            : Int(abs(locationX - indexWidth) / indexWidth)
+
+        return isLeading ? offset : actionCount - offset - 1
+    }
+
+    /// Вычисляет ширину области, удерживающую дальний вариант под пальцем.
+    ///
+    /// - Parameters:
+    ///   - locationX: Горизонтальная координата пальца внутри исходной клавиши.
+    ///   - actionCount: Количество вариантов.
+    ///   - isLeading: Признак раскрытия меню вправо.
+    /// - Returns: Ширина области крайнего варианта с учётом минимального размера.
+    func calloutEdgeIndexWidth(
+        locationX: Double,
+        actionCount: Int,
+        isLeading: Bool
+    ) -> Double {
+        let divisor = isLeading
+            ? Double(actionCount) - CalloutSelectionMetrics.indexCenterOffset
+            : Double(actionCount) - CalloutSelectionMetrics.trailingIndexOffset
+        let distance = isLeading ? max(0, locationX) : max(0, -locationX)
+
+        return max(
+            CalloutSelectionMetrics.minimumIndexWidth,
+            distance / divisor
+        )
+    }
+
+    /// Восстанавливает шаг выбора KeyboardKit после возврата пальца или конца жеста.
+    func restoreStandardCalloutDragIndexScaleFactor() {
+        calloutContext.dragIndexScaleFactor = standardCalloutDragIndexScaleFactor
+    }
+
+    /// Находит пробел и клавишу домена в служебном ряду веб-ввода.
+    ///
+    /// - Parameter row: Служебный ряд телефонной раскладки.
+    /// - Returns: Индексы клавиш либо `nil` для обычного служебного ряда.
+    func webInputItemIndices(
+        in row: KeyboardLayoutItemRow
+    ) -> (space: Int, urlDomain: Int)? {
+        guard let spaceIndex = row.firstIndex(where: { $0.action == .space }),
+              let urlDomainIndex = row.firstIndex(where: { $0.action == .urlDomain }) else {
+            return nil
+        }
+
+        return (
+            space: spaceIndex,
+            urlDomain: urlDomainIndex
+        )
+    }
+
     var selectedLanguage: KeyboardLanguage {
         KeyboardLanguage(rawValue: languageIdentifier) ?? .deviceDefault
     }
+}
+
+/// Параметры расчёта областей выбора во всплывающем меню KeyboardKit 10.7.3.
+private enum CalloutSelectionMetrics {
+
+    static let indexCenterOffset = 0.5
+    static let minimumButtonWidth = 1.0
+    static let minimumIndexWidth = 20.0
+    static let trailingIndexOffset = 1.5
 }
 
 /// Содержит параметры телефонной буквенной раскладки.
@@ -207,6 +404,7 @@ private enum PhoneAlphabeticLayoutMetrics {
 
     static let columnCount = 11
     static let inputRowCount = 3
+    static let serviceRowIndex = 3
 
     static var itemWidth: KeyboardLayoutItem.Width {
         .percentage(1 / CGFloat(columnCount))

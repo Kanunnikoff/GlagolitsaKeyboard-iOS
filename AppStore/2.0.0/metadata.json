@@ -1,0 +1,67 @@
+{
+  "versionId": "0e0c57c6-aca6-41c3-aceb-d719719bd72c",
+  "versionString": "2.0.0",
+  "supportUrl": "https://www.facebook.com/profile.php?id=100088464396131&mibextid=LQQJ4d",
+  "localizations": {
+    "ru": {
+      "description": "«Глаголица» — клавиатура для набора текста буквами глаголического алфавита.\n\nВыберите одну из 10 раскладок: белорусскую, болгарскую, хорватскую, чешскую, английскую, македонскую, русскую, словацкую, словенскую или украинскую.\n\nВ приложении можно:\n• подключить клавиатуру по пошаговой инструкции;\n• выбрать язык раскладки;\n• настроить автоматическую заглавную букву, звук клавиш и начертание букв;\n• изучить 47 букв глаголицы в прописной и строчной формах.\n\nБуквы, не поместившиеся на основной раскладке, доступны по долгому нажатию на клавиши с близким произношением.\n\nКлавиатура работает без полного доступа и не передаёт введённый текст.",
+      "keywords": "глаголица,клавиатура,русь,славяне,алфавит,россия,украина,болгария,хорватия",
+      "promotionalText": "Клавиатура для набора текста в Глаголице.",
+      "whatsNew": "• Добавлены раскладки для 10 языков: белорусского, болгарского, хорватского, чешского, английского, македонского, русского, словацкого, словенского и украинского.\n• Добавлен выбор языка клавиатуры и автоматический выбор по языку устройства.\n• Обновлены дизайн, иконка приложения и настройки клавиатуры.\n• Улучшены подписи служебных клавиш, всплывающие символы и стабильность работы."
+    },
+    "en-US": {
+      "description": "Glagolitic is a keyboard for typing with letters of the Glagolitic alphabet.\n\nChoose from 10 layouts: Belarusian, Bulgarian, Croatian, Czech, English, Macedonian, Russian, Slovak, Slovenian, or Ukrainian.\n\nIn the app, you can:\n• enable the keyboard with a step-by-step guide;\n• choose the layout language;\n• configure automatic capitalization, key sounds, and letter style;\n• explore all 47 Glagolitic letters in uppercase and lowercase.\n\nLetters that do not fit on the main layout are available by holding keys with similar pronunciations.\n\nThe keyboard works without Full Access and does not transmit the text you type.",
+      "keywords": "glagolitic,keyboard,rus,slavs,alphabet,russia,ukraine,bulgaria,croatia",
+      "promotionalText": "Keyboard for typing in Glagolitic.",
+      "whatsNew": "• Added keyboard layouts for 10 languages: Belarusian, Bulgarian, Croatian, Czech, English, Macedonian, Russian, Slovak, Slovenian, and Ukrainian.\n• Added keyboard language selection and automatic selection based on the device language.\n• Updated the design, app icon, and keyboard settings.\n• Improved function-key labels, pop-up characters, and overall stability."
+    },
+    "uk": {
+      "description": "«Глаголиця» — клавіатура для набору тексту літерами глаголичної абетки.\n\nВиберіть одну з 10 розкладок: білоруську, болгарську, хорватську, чеську, англійську, македонську, російську, словацьку, словенську або українську.\n\nУ застосунку можна:\n• підключити клавіатуру за покроковою інструкцією;\n• вибрати мову розкладки;\n• налаштувати автоматичну велику літеру, звук клавіш і накреслення літер;\n• вивчити 47 літер глаголиці у великих і малих формах.\n\nЛітери, що не вмістилися в основній розкладці, доступні за тривалим натисканням клавіш зі схожою вимовою.\n\nКлавіатура працює без повного доступу й не передає введений текст.",
+      "keywords": "глаголиця,клавіатура,русь,слов'яни,абетка,росія,україна,болгарія,хорватія",
+      "promotionalText": "Клавіатура для набору тексту у Глаголиці.",
+      "whatsNew": "• Додано розкладки для 10 мов: білоруської, болгарської, хорватської, чеської, англійської, македонської, російської, словацької, словенської та української.\n• Додано вибір мови клавіатури й автоматичний вибір за мовою пристрою.\n• Оновлено дизайн, іконку застосунку та налаштування клавіатури.\n• Покращено підписи службових клавіш, спливні символи та стабільність роботи."
+    },
+    "hr": {
+      "description": "Glagoljica je tipkovnica za pisanje slovima glagoljske abecede.\n\nOdaberite jedan od 10 rasporeda: bjeloruski, bugarski, hrvatski, češki, engleski, makedonski, ruski, slovački, slovenski ili ukrajinski.\n\nU aplikaciji možete:\n• uključiti tipkovnicu uz detaljne upute;\n• odabrati jezik rasporeda;\n• postaviti automatsko veliko slovo, zvuk tipki i oblik slova;\n• upoznati svih 47 glagoljskih slova u velikom i malom obliku.\n\nSlova koja ne stanu u glavni raspored dostupna su dugim pritiskom na tipke sa sličnim izgovorom.\n\nTipkovnica radi bez Potpunog pristupa i ne prenosi tekst koji upisujete.",
+      "keywords": "glagoljica,tipkovnica,rus,slaveni,abeceda,rusija,ukrajina,bugarska,hrvatska",
+      "promotionalText": "Tipkovnica za tipkanje na glagoljici.",
+      "whatsNew": "• Dodani su rasporedi tipkovnice za 10 jezika: bjeloruski, bugarski, hrvatski, češki, engleski, makedonski, ruski, slovački, slovenski i ukrajinski.\n• Dodani su odabir jezika tipkovnice i automatski odabir prema jeziku uređaja.\n• Ažurirani su dizajn, ikona aplikacije i postavke tipkovnice.\n• Poboljšani su nazivi funkcijskih tipki, skočni znakovi i stabilnost rada."
+    },
+    "be": {
+      "description": "«Глаголіца» — клавіятура для набору тэксту літарамі глагалічнага алфавіта.\n\nВыберыце адну з 10 раскладак: беларускую, балгарскую, харвацкую, чэшскую, англійскую, македонскую, рускую, славацкую, славенскую або ўкраінскую.\n\nУ праграме можна:\n• падключыць клавіятуру па пакрокавай інструкцыі;\n• выбраць мову раскладкі;\n• наладзіць аўтаматычную вялікую літару, гук клавіш і начартанне літар;\n• вывучыць 47 глагалічных літар у вялікай і малой формах.\n\nЛітары, якія не змясціліся ў асноўнай раскладцы, даступныя пры доўгім націсканні клавіш з падобным вымаўленнем.\n\nКлавіятура працуе без поўнага доступу і не перадае ўведзены тэкст.",
+      "keywords": "глаголіца,клавіятура,алфавіт,славяне,русь,беларусь,мова,пісьмо",
+      "promotionalText": "Клавіятура для набору тэксту глаголіцай.",
+      "whatsNew": "• Дададзены раскладкі для 10 моў: беларускай, балгарскай, харвацкай, чэшскай, англійскай, македонскай, рускай, славацкай, славенскай і ўкраінскай.\n• Дададзены выбар мовы клавіятуры і аўтаматычны выбар паводле мовы прылады.\n• Абноўлены дызайн, значок праграмы і налады клавіятуры.\n• Палепшаны подпісы службовых клавіш, усплывальныя сімвалы і стабільнасць працы."
+    },
+    "bg": {
+      "description": "„Глаголица“ е клавиатура за писане с буквите на глаголическата азбука.\n\nИзберете една от 10 подредби: беларуска, българска, хърватска, чешка, английска, македонска, руска, словашка, словенска или украинска.\n\nВ приложението можете:\n• да включите клавиатурата с инструкции стъпка по стъпка;\n• да изберете езика на подредбата;\n• да настроите автоматичните главни букви, звука на клавишите и начертанието на буквите;\n• да разгледате всичките 47 глаголически букви в главна и малка форма.\n\nБуквите, които не се побират в основната подредба, са достъпни чрез продължително натискане на клавиши с подобно произношение.\n\nКлавиатурата работи без Пълен достъп и не предава въведения текст.",
+      "keywords": "глаголица,клавиатура,азбука,славяни,букви,писане,българия,език",
+      "promotionalText": "Клавиатура за писане на глаголица.",
+      "whatsNew": "• Добавени са клавиатурни подредби за 10 езика: беларуски, български, хърватски, чешки, английски, македонски, руски, словашки, словенски и украински.\n• Добавени са избор на език на клавиатурата и автоматичен избор според езика на устройството.\n• Обновени са дизайнът, иконата на приложението и настройките на клавиатурата.\n• Подобрени са надписите на служебните клавиши, изскачащите символи и стабилността."
+    },
+    "cs": {
+      "description": "Hlaholice je klávesnice pro psaní písmeny hlaholské abecedy.\n\nVyberte si jedno z 10 rozložení: běloruské, bulharské, chorvatské, české, anglické, makedonské, ruské, slovenské, slovinské nebo ukrajinské.\n\nV aplikaci můžete:\n• zapnout klávesnici podle podrobného návodu;\n• zvolit jazyk rozložení;\n• nastavit automatická velká písmena, zvuk kláves a tvar písmen;\n• prozkoumat všech 47 hlaholských písmen ve velké i malé podobě.\n\nPísmena, která se nevejdou do hlavního rozložení, jsou dostupná dlouhým podržením kláves s podobnou výslovností.\n\nKlávesnice funguje bez Plného přístupu a nepřenáší zadávaný text.",
+      "keywords": "hlaholice,klávesnice,abeceda,slované,písmo,čeština,historie,jazyk",
+      "promotionalText": "Klávesnice pro psaní hlaholicí.",
+      "whatsNew": "• Přidána rozložení klávesnice pro 10 jazyků: běloruštinu, bulharštinu, chorvatštinu, češtinu, angličtinu, makedonštinu, ruštinu, slovenštinu, slovinštinu a ukrajinštinu.\n• Přidána volba jazyka klávesnice a automatický výběr podle jazyka zařízení.\n• Aktualizován design, ikona aplikace a nastavení klávesnice.\n• Vylepšeny popisky funkčních kláves, vyskakovací znaky a stabilita."
+    },
+    "mk": {
+      "description": "„Глаголица“ е тастатура за пишување со буквите од глаголската азбука.\n\nИзберете еден од 10 распореди: белоруски, бугарски, хрватски, чешки, англиски, македонски, руски, словачки, словенечки или украински.\n\nВо апликацијата можете:\n• да ја вклучите тастатурата со упатство чекор по чекор;\n• да го изберете јазикот на распоредот;\n• да поставите автоматски големи букви, звук на копчињата и облик на буквите;\n• да ги запознаете сите 47 глаголски букви во голема и мала форма.\n\nБуквите што не се собираат во главниот распоред се достапни со долго притискање на копчиња со сличен изговор.\n\nТастатурата работи без Целосен пристап и не го пренесува внесениот текст.",
+      "keywords": "глаголица,тастатура,азбука,словени,букви,пишување,македонски,јазик",
+      "promotionalText": "Тастатура за пишување на глаголица.",
+      "whatsNew": "• Додадени се распореди на тастатурата за 10 јазици: белоруски, бугарски, хрватски, чешки, англиски, македонски, руски, словачки, словенечки и украински.\n• Додадени се избор на јазик на тастатурата и автоматски избор според јазикот на уредот.\n• Ажурирани се дизајнот, иконата на апликацијата и поставките на тастатурата.\n• Подобрени се ознаките на службените копчиња, скокачките знаци и стабилноста."
+    },
+    "sk": {
+      "description": "Hlaholika je klávesnica na písanie písmenami hlaholskej abecedy.\n\nVyberte si jedno z 10 rozložení: bieloruské, bulharské, chorvátske, české, anglické, macedónske, ruské, slovenské, slovinské alebo ukrajinské.\n\nV aplikácii môžete:\n• zapnúť klávesnicu podľa podrobného návodu;\n• vybrať jazyk rozloženia;\n• nastaviť automatické veľké písmená, zvuk klávesov a tvar písmen;\n• spoznať všetkých 47 hlaholských písmen vo veľkej aj malej podobe.\n\nPísmená, ktoré sa nezmestia do hlavného rozloženia, sú dostupné dlhým podržaním klávesov s podobnou výslovnosťou.\n\nKlávesnica funguje bez Úplného prístupu a neprenáša zadávaný text.",
+      "keywords": "hlaholika,klávesnica,abeceda,slovania,písmo,slovenčina,história,jazyk",
+      "promotionalText": "Klávesnica na písanie hlaholikou.",
+      "whatsNew": "• Pridané rozloženia klávesnice pre 10 jazykov: bieloruštinu, bulharštinu, chorvátčinu, češtinu, angličtinu, macedónčinu, ruštinu, slovenčinu, slovinčinu a ukrajinčinu.\n• Pridaný výber jazyka klávesnice a automatický výber podľa jazyka zariadenia.\n• Aktualizovaný dizajn, ikona aplikácie a nastavenia klávesnice.\n• Vylepšené popisy funkčných klávesov, vyskakovacie znaky a stabilita."
+    },
+    "sl": {
+      "description": "Glagolica je tipkovnica za pisanje s črkami glagolske abecede.\n\nIzberite eno od 10 razporeditev: belorusko, bolgarsko, hrvaško, češko, angleško, makedonsko, rusko, slovaško, slovensko ali ukrajinsko.\n\nV aplikaciji lahko:\n• vključite tipkovnico po navodilih po korakih;\n• izberete jezik razporeditve;\n• nastavite samodejne velike začetnice, zvok tipk in obliko črk;\n• spoznate vseh 47 glagolskih črk v veliki in mali obliki.\n\nČrke, ki se ne prilegajo glavni razporeditvi, so na voljo z dolgim pritiskom tipk s podobno izgovorjavo.\n\nTipkovnica deluje brez Polnega dostopa in ne prenaša vnesenega besedila.",
+      "keywords": "glagolica,tipkovnica,abeceda,slovani,pisava,slovenščina,črke,jezik",
+      "promotionalText": "Tipkovnica za pisanje v glagolici.",
+      "whatsNew": "• Dodane so razporeditve tipkovnice za 10 jezikov: beloruščino, bolgarščino, hrvaščino, češčino, angleščino, makedonščino, ruščino, slovaščino, slovenščino in ukrajinščino.\n• Dodana sta izbira jezika tipkovnice in samodejna izbira glede na jezik naprave.\n• Posodobljeni so zasnova, ikona aplikacije in nastavitve tipkovnice.\n• Izboljšani so napisi funkcijskih tipk, pojavni znaki in stabilnost."
+    }
+  }
+}

@@ -1,0 +1,322 @@
+[
+  {
+    "locale": "ru",
+    "device": "iphone-6.5",
+    "file": "screenshots/ru/iphone-6.5/01-keyboard.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "f2f3b0bf359bf015cb0c7df47bc743f57a274ffcec5cf1c06f467ecd9140005c"
+  },
+  {
+    "locale": "ru",
+    "device": "iphone-6.5",
+    "file": "screenshots/ru/iphone-6.5/02-alphabet.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "810caae02146fda317570421a71daa46d422e2bc7a32dc6877445e521a12a7bc"
+  },
+  {
+    "locale": "ru",
+    "device": "ipad-13",
+    "file": "screenshots/ru/ipad-13/01-keyboard.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "ef9a6768a21254521b7e836f24d582957e6971df68fb60b9253da288e1889197"
+  },
+  {
+    "locale": "ru",
+    "device": "ipad-13",
+    "file": "screenshots/ru/ipad-13/02-alphabet.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "98f5dab33b35f749b994bf3a88b2f3887869a0047d9d165922c7ee8d7398829e"
+  },
+  {
+    "locale": "en-US",
+    "device": "iphone-6.5",
+    "file": "screenshots/en-US/iphone-6.5/01-keyboard.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "b8846ec5c3941f4d712a5ebfb6c134ef58e220fce9ab47384f4b4f636a7397c6"
+  },
+  {
+    "locale": "en-US",
+    "device": "iphone-6.5",
+    "file": "screenshots/en-US/iphone-6.5/02-alphabet.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "32d139050fc844fc06c09e62a0cd9da94ea5ba3c9645926337bfc6ae958bd960"
+  },
+  {
+    "locale": "en-US",
+    "device": "ipad-13",
+    "file": "screenshots/en-US/ipad-13/01-keyboard.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "885570c275e5e8a463a547a0da259cdef9950263e8527fb93319f23c3fd320c8"
+  },
+  {
+    "locale": "en-US",
+    "device": "ipad-13",
+    "file": "screenshots/en-US/ipad-13/02-alphabet.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "1ded0c88f3d8715a1fab287a9d9209f195812a2bc44d379426b294c8b14a9b4e"
+  },
+  {
+    "locale": "uk",
+    "device": "iphone-6.5",
+    "file": "screenshots/uk/iphone-6.5/01-keyboard.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "28e9741d3e61d2adb9e8c85c16c0a7b81ace344e4913408fbf98765d6807e230"
+  },
+  {
+    "locale": "uk",
+    "device": "iphone-6.5",
+    "file": "screenshots/uk/iphone-6.5/02-alphabet.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "560347514d16c3cbde98f6c8382f1903fdb64dff77f0cecad67abed55f6585cf"
+  },
+  {
+    "locale": "uk",
+    "device": "ipad-13",
+    "file": "screenshots/uk/ipad-13/01-keyboard.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "90405fa68a6abb4a84d2a0a54bd0ed39cbedeae6662d7939b3dc3fa978b87576"
+  },
+  {
+    "locale": "uk",
+    "device": "ipad-13",
+    "file": "screenshots/uk/ipad-13/02-alphabet.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "03811120f7605de4c2b842aae5aafc9408526524215b8ebd5ec562425a8b643d"
+  },
+  {
+    "locale": "hr",
+    "device": "iphone-6.5",
+    "file": "screenshots/hr/iphone-6.5/01-keyboard.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "a6337113d2488bcb50ddc85376f6645481e96668bc9d0110f2cf208c86fd5a45"
+  },
+  {
+    "locale": "hr",
+    "device": "iphone-6.5",
+    "file": "screenshots/hr/iphone-6.5/02-alphabet.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "9e4fd4c81fdce1120f09e3cde63d3b8d9ec46705669ecc6484ddbb45957723be"
+  },
+  {
+    "locale": "hr",
+    "device": "ipad-13",
+    "file": "screenshots/hr/ipad-13/01-keyboard.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "884059b9fe601a8f22cefd2b41f47cc8d867f94f98e22266e7b75cadffe23926"
+  },
+  {
+    "locale": "hr",
+    "device": "ipad-13",
+    "file": "screenshots/hr/ipad-13/02-alphabet.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "387ed04aa1c9cdae1db1300409b7e98dca8ec3586ea91031dd33857da35cd4ef"
+  },
+  {
+    "locale": "be",
+    "device": "iphone-6.5",
+    "file": "screenshots/be/iphone-6.5/01-keyboard.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "b9fa4086adf31409bfbeea8620c0f0f2553784ab82a22728afa736035d6f486d"
+  },
+  {
+    "locale": "be",
+    "device": "iphone-6.5",
+    "file": "screenshots/be/iphone-6.5/02-alphabet.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "af7de11c073af4dd41f1424e76672a0661216f40e310ee5550bac0f5153d2a73"
+  },
+  {
+    "locale": "be",
+    "device": "ipad-13",
+    "file": "screenshots/be/ipad-13/01-keyboard.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "9b0e636e60388ba701997c2f44246f7171b8fe4866f5f3b456f33155a2564ee8"
+  },
+  {
+    "locale": "be",
+    "device": "ipad-13",
+    "file": "screenshots/be/ipad-13/02-alphabet.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "ee6b5f9f9000fc862a1b449b43199943069878ff565dd16b3f32598a64ea5829"
+  },
+  {
+    "locale": "bg",
+    "device": "iphone-6.5",
+    "file": "screenshots/bg/iphone-6.5/01-keyboard.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "99b9eeb9026d89621e90446c3b92a7623023feb73f621cbc32c075714cc5b768"
+  },
+  {
+    "locale": "bg",
+    "device": "iphone-6.5",
+    "file": "screenshots/bg/iphone-6.5/02-alphabet.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "f0a60870dae0a7481693d26d5a11a0a49656c7ae3e97368f0e1d0d3b660bcaa6"
+  },
+  {
+    "locale": "bg",
+    "device": "ipad-13",
+    "file": "screenshots/bg/ipad-13/01-keyboard.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "cc0506599d40a8e1e1d27e5626c172575e5d711964b1cfa93e589e19af6ff4d6"
+  },
+  {
+    "locale": "bg",
+    "device": "ipad-13",
+    "file": "screenshots/bg/ipad-13/02-alphabet.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "2f7a36427cf643cb2481c282012a8acfca3fdc17af3f9ee57e06831c98fa20e1"
+  },
+  {
+    "locale": "cs",
+    "device": "iphone-6.5",
+    "file": "screenshots/cs/iphone-6.5/01-keyboard.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "62609ef20bad9503ff2347b3c0be95b10319dddb2bc84d3dc14275827238e770"
+  },
+  {
+    "locale": "cs",
+    "device": "iphone-6.5",
+    "file": "screenshots/cs/iphone-6.5/02-alphabet.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "c2c9b4d0e2469ed5dfd021094410e66b24472679d08af3cbd4b4b482a7d8e93a"
+  },
+  {
+    "locale": "cs",
+    "device": "ipad-13",
+    "file": "screenshots/cs/ipad-13/01-keyboard.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "f57d34d36713efcb3409b13bb1c8bdb2cfe5d9fdef8085193b5e7a5087515063"
+  },
+  {
+    "locale": "cs",
+    "device": "ipad-13",
+    "file": "screenshots/cs/ipad-13/02-alphabet.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "bb7c6caaa3dab7ace58d6607d2a49732a4293967e667a79e9fcfe3073300ea91"
+  },
+  {
+    "locale": "mk",
+    "device": "iphone-6.5",
+    "file": "screenshots/mk/iphone-6.5/01-keyboard.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "c10ba1e474de21f8bb51df10d8eb594a008735151e80e935e976f30682b24086"
+  },
+  {
+    "locale": "mk",
+    "device": "iphone-6.5",
+    "file": "screenshots/mk/iphone-6.5/02-alphabet.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "63b478707ce20080bb3c21f47838896e50ba2bb5cfc34f810252d77fcb1a0334"
+  },
+  {
+    "locale": "mk",
+    "device": "ipad-13",
+    "file": "screenshots/mk/ipad-13/01-keyboard.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "7178a70f3ce91e519b3eb98936cc37d2efefbdea7521d5f0d6474b7344dfc7c3"
+  },
+  {
+    "locale": "mk",
+    "device": "ipad-13",
+    "file": "screenshots/mk/ipad-13/02-alphabet.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "cbdc9316ace6add24ca4fa1f4b3e7243f6cf3ff645e29923dccd32c05f1bc715"
+  },
+  {
+    "locale": "sk",
+    "device": "iphone-6.5",
+    "file": "screenshots/sk/iphone-6.5/01-keyboard.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "00203f556520e2b55f40155627a92abd1b8a906dc4709dc49b43a349de7ca7bb"
+  },
+  {
+    "locale": "sk",
+    "device": "iphone-6.5",
+    "file": "screenshots/sk/iphone-6.5/02-alphabet.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "524f1d2b5bb854a9ae5dbc23556456d7bc236d518b094a6c6a39619089f11750"
+  },
+  {
+    "locale": "sk",
+    "device": "ipad-13",
+    "file": "screenshots/sk/ipad-13/01-keyboard.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "86aca907cf8183f49e0d0d719ddae2a26f17c6d6c10955b9183c028f2192030b"
+  },
+  {
+    "locale": "sk",
+    "device": "ipad-13",
+    "file": "screenshots/sk/ipad-13/02-alphabet.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "33482b38487c272af15314b948fbda644f1ccc44cf122a437ddcaf1120d8cdba"
+  },
+  {
+    "locale": "sl",
+    "device": "iphone-6.5",
+    "file": "screenshots/sl/iphone-6.5/01-keyboard.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "fb0c7afc2c2eabdd3ccdc72e29afcb8505207644ab04483b0d3319b90f841df3"
+  },
+  {
+    "locale": "sl",
+    "device": "iphone-6.5",
+    "file": "screenshots/sl/iphone-6.5/02-alphabet.png",
+    "width": 1242,
+    "height": 2688,
+    "sha256": "ce3feb97027f09146810191750ebb0e8e744aa76bb1deea3b30f5f6dc2a13961"
+  },
+  {
+    "locale": "sl",
+    "device": "ipad-13",
+    "file": "screenshots/sl/ipad-13/01-keyboard.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "ebb217b6f6650560837f09a7d014292983fa0d6fa1b41f8df5379b24e004fa5b"
+  },
+  {
+    "locale": "sl",
+    "device": "ipad-13",
+    "file": "screenshots/sl/ipad-13/02-alphabet.png",
+    "width": 2064,
+    "height": 2752,
+    "sha256": "28790bc497568af693c71597734ac1b331e002c706e1d536158e8abe0a6d3e12"
+  }
+]

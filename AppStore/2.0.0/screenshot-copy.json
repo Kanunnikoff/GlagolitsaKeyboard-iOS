@@ -1,0 +1,71 @@
+{
+  "style": {
+    "name": "Glagolitic Night Manuscript",
+    "background": "deep indigo-to-violet gradient with subtle Glagolitic glyphs and a warm manuscript glow",
+    "foreground": "white app surface with soft gold and cyan accents",
+    "titleColor": "#FFFFFF",
+    "subtitleColor": "#C7D2FE"
+  },
+  "localizations": {
+    "ru": {
+      "keyboardTitle": "Пишите глаголицей",
+      "keyboardSubtitle": "10 языковых раскладок",
+      "alphabetTitle": "Изучайте 47 букв",
+      "alphabetSubtitle": "Прописные и строчные формы"
+    },
+    "en-US": {
+      "keyboardTitle": "Type in Glagolitic",
+      "keyboardSubtitle": "10 language layouts",
+      "alphabetTitle": "Explore all 47 letters",
+      "alphabetSubtitle": "Uppercase and lowercase forms"
+    },
+    "uk": {
+      "keyboardTitle": "Пишіть глаголицею",
+      "keyboardSubtitle": "10 мовних розкладок",
+      "alphabetTitle": "Вивчайте 47 літер",
+      "alphabetSubtitle": "Великі та малі форми"
+    },
+    "hr": {
+      "keyboardTitle": "Pišite glagoljicom",
+      "keyboardSubtitle": "10 jezičnih rasporeda",
+      "alphabetTitle": "Upoznajte svih 47 slova",
+      "alphabetSubtitle": "Veliki i mali oblici"
+    },
+    "be": {
+      "keyboardTitle": "Пішыце глаголіцай",
+      "keyboardSubtitle": "10 моўных раскладак",
+      "alphabetTitle": "Вывучайце 47 літар",
+      "alphabetSubtitle": "Вялікія і малыя формы"
+    },
+    "bg": {
+      "keyboardTitle": "Пишете на глаголица",
+      "keyboardSubtitle": "10 езикови подредби",
+      "alphabetTitle": "Открийте 47-те букви",
+      "alphabetSubtitle": "Главни и малки форми"
+    },
+    "cs": {
+      "keyboardTitle": "Pište hlaholicí",
+      "keyboardSubtitle": "10 jazykových rozložení",
+      "alphabetTitle": "Poznejte všech 47 písmen",
+      "alphabetSubtitle": "Velká a malá písmena"
+    },
+    "mk": {
+      "keyboardTitle": "Пишувајте на глаголица",
+      "keyboardSubtitle": "10 јазични распореди",
+      "alphabetTitle": "Запознајте ги сите 47 букви",
+      "alphabetSubtitle": "Големи и мали форми"
+    },
+    "sk": {
+      "keyboardTitle": "Píšte hlaholikou",
+      "keyboardSubtitle": "10 jazykových rozložení",
+      "alphabetTitle": "Spoznajte všetkých 47 písmen",
+      "alphabetSubtitle": "Veľké a malé písmená"
+    },
+    "sl": {
+      "keyboardTitle": "Pišite v glagolici",
+      "keyboardSubtitle": "10 jezikovnih razporeditev",
+      "alphabetTitle": "Spoznajte vseh 47 črk",
+      "alphabetSubtitle": "Velike in male črke"
+    }
+  }
+}
