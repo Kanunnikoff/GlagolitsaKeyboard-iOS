@@ -136,6 +136,22 @@ private extension MyKeyboard {
     func phoneLayout(from layout: KeyboardLayout) -> KeyboardLayout {
         var result = layout
 
+        if keyboardContext.keyboardType == .emojis, !result.itemRows.isEmpty {
+            // KeyboardKit берёт высоту панели эмодзи из рядов основной раскладки.
+            // Меняем только её копию на время показа эмодзи. На iPhone с высотой
+            // клавиатуры 216 пунктов четыре ряда вместе с отступами требуют 232.
+            let extraHeight = max(0, MyEmojiKeyboard.compactHeight - layout.totalHeight)
+            let rowIncrease = extraHeight / CGFloat(result.itemRows.count)
+
+            for rowIndex in result.itemRows.indices {
+                for itemIndex in result.itemRows[rowIndex].indices {
+                    result.itemRows[rowIndex][itemIndex].size.height += rowIncrease
+                }
+            }
+
+            return result
+        }
+
         if result.itemRows.indices.contains(PhoneAlphabeticLayoutMetrics.serviceRowIndex) {
             let serviceRow = result.itemRows[PhoneAlphabeticLayoutMetrics.serviceRowIndex]
             let webInputIndices = webInputItemIndices(in: serviceRow)
@@ -493,6 +509,8 @@ private struct MyEmojiKeyboard: View {
         static let horizontalPadding: CGFloat = 6
         static let rowCount = 4
         static let rowSpacing: CGFloat = 2
+        static let topPadding: CGFloat = 12
+        static let topCornerRadius: CGFloat = 28
     }
 
     /// Содержит размеры клавиатуры эмодзи для iPad.
@@ -518,6 +536,14 @@ private struct MyEmojiKeyboard: View {
 
     private let isPadKeyboard: Bool
     private let services: KeyboardServices
+
+    static var compactHeight: CGFloat {
+        let rowHeight = CompactMetrics.emojiItemHeight + CompactMetrics.rowSpacing
+
+        return CompactMetrics.topPadding
+            + CGFloat(CompactMetrics.rowCount) * rowHeight
+            + CompactMetrics.bottomBarHeight
+    }
 
     private static let alphabeticButtonTitle = "ⰀⰁⰂ"
 
@@ -592,8 +618,9 @@ private extension MyEmojiKeyboard {
         )
     }
 
+    @ViewBuilder
     var compactEmojiGrid: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
+        let grid = ScrollView(.horizontal, showsIndicators: false) {
             LazyHGrid(
                 rows: compactEmojiRows,
                 spacing: CompactMetrics.rowSpacing
@@ -610,6 +637,22 @@ private extension MyEmojiKeyboard {
             .padding(.horizontal, CompactMetrics.horizontalPadding)
         }
         .withoutEmojiGridTopBlur()
+        .padding(.top, CompactMetrics.topPadding)
+        .padding(.bottom, CompactMetrics.rowSpacing)
+
+        // Скругляем видимую область вместе с верхним отступом, чтобы при
+        // прокрутке граница оставалась на месте и не задевала нижний ряд.
+        if #available(iOS 26.0, *) {
+            grid.clipShape(
+                .rect(
+                    topLeadingRadius: CompactMetrics.topCornerRadius,
+                    topTrailingRadius: CompactMetrics.topCornerRadius,
+                    style: .continuous
+                )
+            )
+        } else {
+            grid
+        }
     }
 
     var compactBottomBar: some View {
