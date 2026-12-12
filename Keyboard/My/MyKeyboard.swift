@@ -464,6 +464,20 @@ private struct MyKeyboardButtonContent<StandardContent: View>: View {
     }
 }
 
+private extension View {
+
+    /// В iOS 27 система размывает верхний ряд даже при горизонтальной прокрутке.
+    /// Над сеткой эмодзи нет панели, под которую должны уходить символы.
+    @ViewBuilder
+    func withoutEmojiGridTopBlur() -> some View {
+        if #available(iOS 26.0, *) {
+            scrollEdgeEffectHidden(true, for: .top)
+        } else {
+            self
+        }
+    }
+}
+
 /// Отображает клавиатуру эмодзи с отдельной компоновкой для iPhone и iPad.
 private struct MyEmojiKeyboard: View {
 
@@ -595,6 +609,7 @@ private extension MyEmojiKeyboard {
             }
             .padding(.horizontal, CompactMetrics.horizontalPadding)
         }
+        .withoutEmojiGridTopBlur()
     }
 
     var compactBottomBar: some View {
@@ -705,6 +720,7 @@ private extension MyEmojiKeyboard {
                 .padding(.top, PadMetrics.topPadding)
                 .id(selectedCategory)
             }
+            .withoutEmojiGridTopBlur()
         }
     }
 
